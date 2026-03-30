@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shivneri Fort — Birthplace of Chhatrapati Shivaji Maharaj</title>
+<link href="https://th.bing.com/th/id/OIP.UdozSaVWBSgjAXyeH6WvgwHaHa?w=202&h=202&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" rel="stylesheet">
+<style>
+  :root {
+    --saffron: #FF6B00;
+    --deep-saffron: #C94B00;
+    --gold: #D4A017;
+    --stone: #3B2F2F;
+    --cream: #FDF6E3;
+    --dark: #1A0F00;
+    --muted: #8B6F5E;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Cormorant Garamond', serif;
+    background: var(--dark);
+    color: var(--cream);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to bottom, rgba(26,15,0,0.95), transparent);
+    backdrop-filter: blur(2px);
+  }
+
+  .nav-brand {
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cream);
+    text-decoration: none;
+    opacity: 0.8;
+    transition: color 0.3s, opacity 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--gold); opacity: 1; }
+
+  /* HERO */
+  .hero {
+    height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    padding-bottom: 8rem;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('https://th.bing.com/th/id/OIP.UdozSaVWBSgjAXyeH6WvgwHaHa?w=202&h=202&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3');
+    background-size: cover;
+    background-position: center 30%;
+    filter: brightness(0.55) saturate(0.9);
+    transform: scale(1.05);
+    animation: subtle-zoom 20s ease-in-out infinite alternate;
+  }
+
+  @keyframes subtle-zoom {
+    from { transform: scale(1.05); }
+    to { transform: scale(1.12); }
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(26,15,0,0.2) 0%,
+      rgba(26,15,0,0.1) 40%,
+      rgba(26,15,0,0.8) 80%,
+      rgba(26,15,0,1) 100%
+    );
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 0 5rem;
+    max-width: 900px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    border: 1px solid var(--gold);
+    padding: 0.4rem 1rem;
+    margin-bottom: 1.5rem;
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0;
+    animation: fade-up 0.8s 0.3s forwards;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 20px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 900;
+    line-height: 0.95;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    opacity: 0;
+    animation: fade-up 0.8s 0.5s forwards;
+  }
+
+  .hero-title .accent { color: var(--saffron); }
+
+  .hero-subtitle {
+    margin-top: 1.5rem;
+    font-size: 1.25rem;
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(253,246,227,0.7);
+    max-width: 500px;
+    line-height: 1.6;
+    opacity: 0;
+    animation: fade-up 0.8s 0.7s forwards;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 3rem;
+    margin-top: 3rem;
+    opacity: 0;
+    animation: fade-up 0.8s 0.9s forwards;
+  }
+
+  .hero-meta-item label {
+    display: block;
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.3rem;
+  }
+
+  .hero-meta-item span {
+    font-size: 1rem;
+    font-weight: 300;
+  }
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SCROLL INDICATOR */
+  .scroll-indicator {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    z-index: 2;
+    opacity: 0;
+    animation: fade-up 1s 1.2s forwards;
+  }
+
+  .scroll-indicator span {
+    font-family: 'Cinzel', serif;
+    font-size: 0.55rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scroll-pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes scroll-pulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+
+  /* SECTIONS */
+  section { padding: 7rem 5rem; }
+
+  .section-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--saffron);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    max-width: 60px;
+    height: 1px;
+    background: var(--saffron);
+    opacity: 0.5;
+  }
+
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 2rem;
+  }
+
+  /* INTRO SECTION */
+  .intro {
+    background: var(--dark);
+    padding-top: 5rem;
+  }
+
+  .intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .intro-text p {
+    font-size: 1.15rem;
+    line-height: 1.9;
+    color: rgba(253,246,227,0.8);
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+  }
+
+  .intro-text p:first-of-type::first-letter {
+    font-size: 3.5rem;
+    font-family: 'Cinzel', serif;
+    font-weight: 900;
+    color: var(--saffron);
+    float: left;
+    line-height: 0.8;
+    margin-right: 0.15em;
+    margin-top: 0.1em;
+  }
+
+  .info-card {
+    background: rgba(255,107,0,0.06);
+    border: 1px solid rgba(212,160,23,0.2);
+    padding: 2.5rem;
+    position: relative;
+  }
+
+  .info-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: linear-gradient(to bottom, var(--saffron), var(--gold));
+  }
+
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(212,160,23,0.1);
+  }
+
+  .info-row:last-child { border-bottom: none; }
+
+  .info-key {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    min-width: 120px;
+  }
+
+  .info-val {
+    font-size: 0.95rem;
+    color: rgba(253,246,227,0.85);
+    text-align: right;
+    line-height: 1.5;
+  }
+
+  .unesco-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: linear-gradient(135deg, var(--gold), #a87800);
+    color: var(--dark);
+    padding: 0.3rem 0.8rem;
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 700;
+    border-radius: 2px;
+  }
+
+  /* HISTORY */
+  .history {
+    background: #0F0800;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .history::before {
+    content: 'HISTORY';
+    position: absolute;
+    right: -2rem;
+    top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+    font-family: 'Cinzel', serif;
+    font-size: 8rem;
+    font-weight: 900;
+    color: rgba(255,107,0,0.04);
+    letter-spacing: 0.2em;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .history-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  .history-image {
+    position: sticky;
+    top: 8rem;
+  }
+
+  .history-image img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    filter: sepia(20%) brightness(0.9);
+  }
+
+  .history-image figcaption {
+    margin-top: 1rem;
+    font-size: 0.8rem;
+    font-style: italic;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  .history-text p {
+    font-size: 1.1rem;
+    line-height: 1.9;
+    color: rgba(253,246,227,0.75);
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+  }
+
+  .timeline {
+    margin-top: 3rem;
+    position: relative;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--saffron), transparent);
+  }
+
+  .timeline-item {
+    padding-left: 2rem;
+    margin-bottom: 2rem;
+    position: relative;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -4px;
+    top: 0.5rem;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--saffron);
+  }
+
+  .timeline-year {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    margin-bottom: 0.3rem;
+  }
+
+  .timeline-event {
+    font-size: 0.95rem;
+    color: rgba(253,246,227,0.75);
+    line-height: 1.6;
+  }
+
+  /* GALLERY */
+  .gallery {
+    background: var(--dark);
+    padding-bottom: 6rem;
+  }
+
+  .gallery-header {
+    max-width: 1200px;
+    margin: 0 auto 3rem;
+  }
+
+  /* Primary masonry grid */
+  .gallery-grid {
+    max-width: 1400px;
+    margin: 0 auto 1rem;
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr;
+    grid-template-rows: 300px 300px;
+    gap: 1rem;
+  }
+
+  .gallery-item {
+    overflow: hidden;
+    position: relative;
+    background: #111;
+  }
+
+  .gallery-item:first-child {
+    grid-row: 1 / 3;
+  }
+
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s ease, filter 0.5s ease;
+    filter: brightness(0.82) saturate(0.9);
+  }
+
+  .gallery-item:hover img {
+    transform: scale(1.06);
+    filter: brightness(1) saturate(1.1);
+  }
+
+  .gallery-caption {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 1.5rem;
+    background: linear-gradient(to top, rgba(26,15,0,0.92), transparent);
+    font-style: italic;
+    font-size: 0.85rem;
+    color: rgba(253,246,227,0.85);
+    transform: translateY(100%);
+    transition: transform 0.4s ease;
+  }
+
+  .gallery-item:hover .gallery-caption {
+    transform: translateY(0);
+  }
+
+  /* Secondary row - equal 4 columns */
+  .gallery-row2 {
+    max-width: 1400px;
+    margin: 0 auto 1rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    height: 240px;
+  }
+
+  /* Horizontal photo strip */
+  .photo-strip {
+    max-width: 1400px;
+    margin: 0 auto 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    height: 220px;
+  }
+
+  .photo-strip .gallery-item img,
+  .gallery-row2 .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s ease, filter 0.5s ease;
+    filter: brightness(0.82) saturate(0.9);
+  }
+
+  .photo-strip .gallery-item:hover img,
+  .gallery-row2 .gallery-item:hover img {
+    transform: scale(1.06);
+    filter: brightness(1) saturate(1.1);
+  }
+
+  /* ARCHITECTURE */
+  .architecture {
+    background: #0D0700;
+    position: relative;
+  }
+
+  .architecture-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .arch-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .arch-card {
+    background: rgba(255,107,0,0.04);
+    border: 1px solid rgba(212,160,23,0.15);
+    padding: 2rem;
+    transition: border-color 0.3s, background 0.3s;
+  }
+
+  .arch-card:hover {
+    border-color: rgba(212,160,23,0.4);
+    background: rgba(255,107,0,0.08);
+  }
+
+  .arch-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .arch-card h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+  }
+
+  .arch-card p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: rgba(253,246,227,0.65);
+    font-weight: 300;
+  }
+
+  .arch-main-text {
+    max-width: 750px;
+  }
+
+  .arch-main-text p {
+    font-size: 1.1rem;
+    line-height: 1.9;
+    color: rgba(253,246,227,0.75);
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+  }
+
+  /* ACCESS */
+  .access {
+    background: var(--dark);
+  }
+
+  .access-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .access-image img {
+    width: 100%;
+    height: 450px;
+    object-fit: cover;
+  }
+
+  .access-text p {
+    font-size: 1.1rem;
+    line-height: 1.9;
+    color: rgba(253,246,227,0.75);
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+  }
+
+  .access-fact {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(212,160,23,0.1);
+  }
+
+  .access-fact:last-child { border-bottom: none; }
+
+  .fact-num {
+    font-family: 'Cinzel', serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--saffron);
+    min-width: 80px;
+  }
+
+  .fact-label {
+    font-size: 0.95rem;
+    color: rgba(253,246,227,0.7);
+    line-height: 1.5;
+  }
+
+  /* FOOTER */
+  footer {
+    background: #050200;
+    padding: 3rem 5rem;
+    border-top: 1px solid rgba(212,160,23,0.15);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-brand {
+    font-family: 'Cinzel', serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--saffron);
+  }
+
+  .footer-brand span { color: var(--gold); }
+
+  .footer-note {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .footer-coords {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    opacity: 0.6;
+  }
+
+  /* DIVIDER */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(212,160,23,0.3), transparent);
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .intro-grid, .history-inner, .access-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .gallery-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+    .gallery-grid .gallery-item { height: 240px; }
+    .gallery-item:first-child { grid-row: auto; }
+    .gallery-row2, .photo-strip { grid-template-columns: 1fr 1fr; height: auto; }
+    .gallery-row2 .gallery-item, .photo-strip .gallery-item { height: 180px; }
+    .arch-grid { grid-template-columns: 1fr; }
+    .hero-content { padding: 0 1.5rem; }
+    .hero-title { font-size: 3rem; }
+    footer { flex-direction: column; gap: 1.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">Shivneri Fort</div>
+  <ul class="nav-links">
+    <li><a href="#history">History</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#architecture">Architecture</a></li>
+    <li><a href="#visit">Visit</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">UNESCO World Heritage Site · 2025</div>
+    <h1 class="hero-title">
+      Shiv<span class="accent">neri</span><br>Fort
+    </h1>
+    <p class="hero-subtitle">Birthplace of Chhatrapati Shivaji Maharaj & cradle of the Maratha Kingdom</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <label>Location</label>
+        <span>Junnar, Pune District</span>
+      </div>
+      <div class="hero-meta-item">
+        <label>Established</label>
+        <span>Pre-Yadava Era</span>
+      </div>
+      <div class="hero-meta-item">
+        <label>Elevation</label>
+        <span>~1,000 m above sea level</span>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span>Explore</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section class="intro" id="about">
+  <div class="intro-grid">
+    <div class="intro-text">
+      <div class="section-label">Overview</div>
+      <h2 class="section-title">An Ancient<br>Fortress of Legend</h2>
+      <p>Shivneri Fort, known locally as <em>Killa</em>, is an ancient military fortification located near Junnar in Pune district, Maharashtra. Rising dramatically from the Deccan plateau, it stands as one of India's most historically significant hillforts — the very cradle from which the Maratha Empire was born.</p>
+      <p>It is the birthplace of Chhatrapati Shivaji Maharaj, the visionary founder of the Maratha Kingdom. Born on 19 February 1630, Shivaji spent his formative years within these ancient walls, where the seeds of an empire were sown. The fort's name is said to derive from Goddess Shivai Devi, whose small temple graces its interior.</p>
+    </div>
+    <div class="info-card">
+      <div class="info-row">
+        <span class="info-key">Type</span>
+        <span class="info-val">Hill Fort</span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">Owner</span>
+        <span class="info-val">Government of India</span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">Coordinates</span>
+        <span class="info-val">19.1990°N 73.8595°E</span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">UNESCO Status</span>
+        <span class="info-val">
+          <span class="unesco-badge">★ World Heritage</span><br>
+          <small style="color:var(--muted);font-size:0.8rem;">Inscribed 2025 · 47th Session</small>
+        </span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">UNESCO Ref.</span>
+        <span class="info-val">1739-002</span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">Criteria</span>
+        <span class="info-val">Cultural: iv, vi</span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">Open to Public</span>
+        <span class="info-val">Yes</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section class="history" id="history">
+  <div class="history-inner">
+    <figure class="history-image">
+      <img
+        src="https://th.bing.com/th/id/OIP.tFBEv0kLcuClx1GK8dQWiQHaFj?w=220&h=185&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3"
+        onerror="this.src='https://th.bing.com/th/id/OIP.tFBEv0kLcuClx1GK8dQWiQHaFj?w=220&h=185&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3'"
+        alt="Shivneri Fort Maha Darvaja">
+      <figcaption>Shivneri Fort — the hill fortress as seen from a distance</figcaption>
+    </figure>
+    <div class="history-text">
+      <div class="section-label">The Past</div>
+      <h2 class="section-title">Centuries of<br>Conquest & Legacy</h2>
+      <p>Shivneri derives its name from the era when it was under the dominion of the Yadavas of Devagiri. The fort served a critical strategic role — guarding the ancient trading route from Desh to the port city of Kalyan, making it a prized possession for any ruler of the Deccan.</p>
+      <p>As empires rose and fell, the fort changed hands many times. After the weakening of the Delhi Sultanate in the 15th century, it passed to the Bahmani Sultanate, and then to the Ahmadnagar Sultanate in the 16th century.</p>
+      <p>In 1595, the Maratha chief Maloji Bhosale — grandfather of Chhatrapati Shivaji Maharaj — was ennobled by the Ahmadnagar Sultan Bahadur Nizam Shah, who granted him Shivneri and Chakan. The English traveller Fraze, who visited in 1673, found the fort invincible and recorded that it was well-stocked to feed a thousand families for seven years.</p>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-year">Pre-15th Century</div>
+          <div class="timeline-event">Held by the Yadavas of Devagiri; guards the ancient Desh–Kalyan trade route</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">15th Century</div>
+          <div class="timeline-event">Passes to the Bahmani Sultanate after the decline of the Delhi Sultanate</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">16th Century</div>
+          <div class="timeline-event">Comes under the Ahmadnagar Sultanate</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1595</div>
+          <div class="timeline-event">Maloji Bhosale, grandfather of Shivaji, granted Shivneri by Bahadur Nizam Shah</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">19 Feb 1630</div>
+          <div class="timeline-event">Chhatrapati Shivaji Maharaj is born within the fort walls</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1819</div>
+          <div class="timeline-event">Fort falls to British rule after the Third Anglo-Maratha War</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2025</div>
+          <div class="timeline-event">Inscribed as UNESCO World Heritage Site as part of Maratha Military Landscapes of India</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="gallery-header">
+    <div class="section-label">Gallery</div>
+    <h2 class="section-title">Through the<br>Stone Ramparts</h2>
+  </div>
+
+  <!-- Row 1: Hero + 4 smaller -->
+  <div class="gallery-grid">
+    <!-- tall hero image -->
+    <div class="gallery-item">
+      <img
+        src="https://th.bing.com/th/id/OIP.TOFPY3BV29JN8aR4HOkezAHaJ3?w=148&h=197&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3"
+        onerror="this.src='https://th.bing.com/th/id/OIP.TOFPY3BV29JN8aR4HOkezAHaJ3?w=148&h=197&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3'"
+        alt="Shivneri Maha Darvaja Gate No.1">
+      <div class="gallery-caption">Maha Darvaja — Gate No. 1, the grand entrance</div>
+    </div>
+    <div class="gallery-item">
+      <img
+        src="https://th.bing.com/th/id/OIP.NfzU3DZbBklGWZdrryx6wwHaEK?w=296&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3"
+        onerror="this.src='https://th.bing.com/th/id/OIP.J-OICCvOVuMs5i3TNazttgHaDt?w=350&h=175&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3'"
+        alt="Gate No. 2">
+      <div class="gallery-caption">Gate No. 2 — second of seven spiral fortified gates</div>
+    </div>
+    <div class="gallery-item">
+      <img
+        src="https://www.travelviewpoint.com/wp-content/uploads/2022/09/Shivneri-Fort-Trek-view.jpg"
+        onerror="this.src='https://th.bing.com/th/id/OIP.J-OICCvOVuMs5i3TNazttgHaDt?w=350&h=175&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3'"
+        alt="Shivneri Fort panorama from trek">
+      <div class="gallery-caption">Panoramic view from the trek trail</div>
+    </div>
+    <div class="gallery-item">
+      <img
+        src="https://th.bing.com/th/id/OIP.bA8nhzFN-m3ooy7scMmmygHaLG?w=135&h=203&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3"
+        onerror="this.src='https://th.bing.com/th/id/OIP.bA8nhzFN-m3ooy7scMmmygHaLG?w=135&h=203&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3'"
+        alt="Jijabai and young Shivaji statue">
+      <div class="gallery-caption">Statues of Rajmata Jijabai &amp; young Shivaji Raje</div>
+    </div>
+  </div>
+
+  <!-- Row 2: 4 equal columns -->
+  <div class="gallery-row2">
+    <div class="gallery-item">
+      <img
+        src="https://th.bing.com/th/id/OIP.gaZxOssd4C7mmZipn3wjJQHaEK?w=329&h=185&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3"
+        onerror="this.src='https://th.bing.com/th/id/OIP.gaZxOssd4C7mmZipn3wjJQHaEK?w=329&h=185&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3'"
+        alt="Shivneri Fort exterior">
+      <div class="gallery-caption">The fort rising dramatically from the Deccan plateau</div>
+    </div>
+    <div class="gallery-item">
+      <img
+        src="https://th.bing.com/th/id/OIP.oi9ykNYUqxveYgVDJr35igHaD5?w=296&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3"
+        onerror="this.src='https://th.bing.com/th/id/OIP.oi9ykNYUqxveYgVDJr35igHaD5?w=296&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3'"
+        alt="Shivai Devi Temple">
+      <div class="gallery-caption">Temple of Goddess Shivai Devi inside the fort</div>
+    </div>
+    <div class="gallery-item">
+      <img
+        src="https://th.bing.com/th/id/OIP.j96Eqdyug7cCZiL6Jx2gigHaEK?w=267&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3"
+        onerror="this.src='https://th.bing.com/th/id/OIP.j96Eqdyug7cCZiL6Jx2gigHaEK?w=267&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3'"
+        alt="Badami Talav">
+      <div class="gallery-caption">Badami Talav — the central pond, perennial water source</div>
+    </div>
+    <div class="gallery-item">
+      <img
+        src="https://th.bing.com/th/id/OIP.nWlPLEzl7Hy4on7ekAikpwHaEL?w=247&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3"
+        onerror="https://th.bing.com/th/id/OIP.nWlPLEzl7Hy4on7ekAikpwHaEL?w=247&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3'"
+        alt="View from fort top">
+      <div class="gallery-caption">View from the summit — Narayangad &amp; Hadsar visible on clear days</div>
+    </div>
+  </div>
+
+  <!-- Row 3: 3-column strip -->
+  <div class="photo-strip">
+    <div class="gallery-item">
+      <img
+        src="https://th.bing.com/th/id/OIP.f9IYHBNpJlP3W9u1v19rHQHaL4?w=197&h=316&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3"
+        onerror="https://th.bing.com/th/id/OIP.f9IYHBNpJlP3W9u1v19rHQHaL4?w=197&h=316&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3'"
+        alt="Stone stairway trekking">
+      <div class="gallery-caption">Ancient stone stairs worn smooth by centuries of footsteps</div>
+    </div>
+    <div class="gallery-item">
+      <img
+        src="https://th.bing.com/th/id/OIP.j96Eqdyug7cCZiL6Jx2gigHaEK?w=267&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3"
+        alt="Shivneri Fort full view">
+      <div class="gallery-caption">Shivneri Fort — full hillside view from Junnar</div>
+    </div>
+    
+  </div>
+</section>
+
+<!-- ARCHITECTURE -->
+<section class="architecture" id="architecture">
+  <div class="architecture-inner">
+    <div class="section-label">Structure</div>
+    <h2 class="section-title">Fortress<br>Architecture</h2>
+    <div class="arch-main-text">
+      <p>Shivneri Fort is a classic Deccan hill fort of triangular shape, with its primary entrance from the south-west face of the hill. Beyond the main gate lies a secondary entrance — the legendary <em>Chain Gate</em> — where climbers must grasp iron chains to haul themselves up the sheer rock face to the fort's entrance above.</p>
+      <p>The fortification extends over 1 mile (1.6 km), defended by seven spiraling gates and mud walls encircling the entire perimeter. At its heart lie the prayer hall, a tomb, and a mosque. An overhanging rock once served as the site of executions. Maha Darvaja, the grand gate, is among the most striking structures within.</p>
+    </div>
+    <div class="arch-grid">
+      <div class="arch-card">
+        <div class="arch-icon">🗺️</div>
+        <h3>Shape & Layout</h3>
+        <p>Triangular hill fort with entrance from the south-west, extending over 1 mile with seven spiral gates for layered defense.</p>
+      </div>
+      <div class="arch-card">
+        <div class="arch-icon">💧</div>
+        <h3>Water Sources</h3>
+        <p>Two perennial springs inside the fort — named Ganga and Yamuna — that never run dry, ensuring self-sufficiency through long sieges.</p>
+      </div>
+      <div class="arch-card">
+        <div class="arch-icon">🌊</div>
+        <h3>Badami Talav</h3>
+        <p>A central water pond flanked by statues of Rajmata Jijabai and young Shivaji Raje, the beating heart of the fort's courtyard.</p>
+      </div>
+      <div class="arch-card">
+        <div class="arch-icon">⛓️</div>
+        <h3>Chain Gate</h3>
+        <p>A dramatic secondary entry where iron chains are the only means of ascent up the vertical rock face — a route used by trekkers today.</p>
+      </div>
+      <div class="arch-card">
+        <div class="arch-icon">🛕</div>
+        <h3>Shivai Devi Temple</h3>
+        <p>A small temple dedicated to the goddess Shivai Devi, after whom Shivaji Maharaj himself is believed to have been named.</p>
+      </div>
+      <div class="arch-card">
+        <div class="arch-icon">🪨</div>
+        <h3>Lenyadri Caves</h3>
+        <p>Buddhist rock-cut caves 2 km away, also one of the sacred Ashtavinayak temples of Maharashtra — a protected monument.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT / ACCESS -->
+<section class="access" id="visit">
+  <div class="access-inner">
+    <div class="access-image">
+      <img
+        src="https://th.bing.com/th/id/OIP.nWlPLEzl7Hy4on7ekAikpwHaEL?w=247&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3"
+        alt="Shivneri Fort full view">
+    </div>
+    <div class="access-text">
+      <div class="section-label">Plan Your Visit</div>
+      <h2 class="section-title">Getting to<br>Shivneri</h2>
+      <p>The nearest town of Junnar is a taluka headquarters well-connected by road. From the top of the fort, one can see the surrounding forts of Narayangad, Hadsar, Chavand, and Nimgiri on a clear day — a panorama that once surveyed the breadth of the Maratha domain.</p>
+
+      <div class="access-fact">
+        <div class="fact-num">90 km</div>
+        <div class="fact-label">from Pune to Junnar by road — approximately 2.5 hours by bus or car</div>
+      </div>
+      <div class="access-fact">
+        <div class="fact-num">2–3 km</div>
+        <div class="fact-label">from Junnar town to the fort entrance — easily reachable by auto or on foot</div>
+      </div>
+      <div class="access-fact">
+        <div class="fact-num">7 Gates</div>
+        <div class="fact-label">to pass through on the main trail — accessible to all fitness levels via the main route</div>
+      </div>
+      <div class="access-fact">
+        <div class="fact-num">Chain Route</div>
+        <div class="fact-label">available for adventurous trekkers with proper equipment, on the western scarp</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Shiv<span>neri</span></div>
+  <div class="footer-note">Content sourced from the document provided · Photos via Wikimedia Commons</div>
+  <div class="footer-coords">19.1990°N · 73.8595°E · Junnar, Maharashtra</div>
+</footer>
+
+</body>
+</html>
